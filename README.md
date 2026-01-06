@@ -7,7 +7,6 @@ RESTful API for managing products with multi-currency support built with Laravel
 - CRUD operations for products
 - Multi-currency product pricing
 - Real-time currency exchange rate synchronization
-- Token-based authentication (Laravel Sanctum)
 - Repository pattern with DTOs
 
 ## Setup
@@ -53,4 +52,11 @@ Import `postman_collection.json` into Postman for complete API documentation and
 Sync exchange rates daily (automated) or manually:
 ```bash
 php artisan currencies:sync
+```
+
+## Testing
+
+Run tests:
+```bash
+php artisan test
 ```
