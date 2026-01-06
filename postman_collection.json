@@ -1,0 +1,398 @@
+{
+  "info": {
+    "name": "Products Manager API",
+    "description": "RESTful API for managing products, currencies, and product prices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products"],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15",
+                  "description": "Number of products per page (default: 15)"
+                }
+              ]
+            },
+            "description": "Retrieve a paginated list of all products"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"status\": 200,\n    \"message\": \"Products retrieved successfully\",\n    \"response\": {\n        \"data\": [],\n        \"current_page\": 1,\n        \"per_page\": 15\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sample Product\",\n  \"description\": \"A sample product description\",\n  \"price\": 100.00,\n  \"currency_id\": 1,\n  \"tax_cost\": 10.00,\n  \"manufacturing_cost\": 50.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products"]
+            },
+            "description": "Create a new product with name, description, price, currency, tax cost, and manufacturing cost"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sample Product\",\n  \"description\": \"A sample product description\",\n  \"price\": 100.00,\n  \"currency_id\": 1,\n  \"tax_cost\": 10.00,\n  \"manufacturing_cost\": 50.00\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"status\": 201,\n    \"message\": \"Product created successfully\",\n    \"response\": {\n        \"id\": 1,\n        \"name\": \"Sample Product\",\n        \"description\": \"A sample product description\",\n        \"price\": \"100.00\",\n        \"currency_id\": 1,\n        \"tax_cost\": \"10.00\",\n        \"manufacturing_cost\": \"50.00\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "1"]
+            },
+            "description": "Retrieve a specific product by its ID"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products/1",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"status\": 200,\n    \"message\": \"Product retrieved successfully\",\n    \"response\": {\n        \"id\": 1,\n        \"name\": \"Sample Product\",\n        \"description\": \"A sample product description\",\n        \"price\": \"100.00\",\n        \"currency_id\": 1,\n        \"tax_cost\": \"10.00\",\n        \"manufacturing_cost\": \"50.00\"\n    }\n}"
+            },
+            {
+              "name": "Not Found Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products/999",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products", "999"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"status\": 404,\n    \"message\": \"Product not found\",\n    \"response\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Product Name\",\n  \"description\": \"Updated product description\",\n  \"price\": 120.00,\n  \"currency_id\": 1,\n  \"tax_cost\": 12.00,\n  \"manufacturing_cost\": 60.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "1"]
+            },
+            "description": "Update an existing product by ID"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Updated Product Name\",\n  \"description\": \"Updated product description\",\n  \"price\": 120.00,\n  \"currency_id\": 1,\n  \"tax_cost\": 12.00,\n  \"manufacturing_cost\": 60.00\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products/1",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"status\": 200,\n    \"message\": \"Product updated successfully\",\n    \"response\": {\n        \"id\": 1,\n        \"name\": \"Updated Product Name\",\n        \"description\": \"Updated product description\",\n        \"price\": \"120.00\",\n        \"currency_id\": 1,\n        \"tax_cost\": \"12.00\",\n        \"manufacturing_cost\": \"60.00\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "1"]
+            },
+            "description": "Delete a product by ID"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products/1",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"status\": 200,\n    \"message\": \"Product deleted successfully\",\n    \"response\": null\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Endpoints for managing products"
+    },
+    {
+      "name": "Product Prices",
+      "item": [
+        {
+          "name": "List Product Prices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products/1/prices",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "1", "prices"]
+            },
+            "description": "Get all prices for a specific product in different currencies"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products/1/prices",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products", "1", "prices"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"status\": 200,\n    \"message\": \"Product prices retrieved successfully\",\n    \"response\": [\n        {\n            \"currency_id\": 1,\n            \"currency_name\": \"US Dollar\",\n            \"currency_code\": \"$\",\n            \"price\": \"100.00\"\n        },\n        {\n            \"currency_id\": 2,\n            \"currency_name\": \"Euro\",\n            \"currency_code\": \"€\",\n            \"price\": \"90.00\"\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Product Price",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency_id\": 2,\n  \"price\": 90.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products/1/prices",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "1", "prices"]
+            },
+            "description": "Add a new price for a product in a specific currency"
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"currency_id\": 2,\n  \"price\": 90.00\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products/1/prices",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products", "1", "prices"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"status\": 201,\n    \"message\": \"Product price created successfully\",\n    \"response\": {\n        \"id\": 1,\n        \"product_id\": 1,\n        \"currency_id\": 2,\n        \"price\": \"90.00\"\n    }\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Endpoints for managing product prices in different currencies"
+    }
+  ]
+}
